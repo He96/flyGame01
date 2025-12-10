@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鑿婅姳渚犲ぇ鎴樻鑺辨€? - 飞行射击游戏</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            margin-top: 80px;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* 游戏介绍 */
+        .game-intro {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .game-intro .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .game-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .game-intro p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .game-intro .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .game-intro .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+        }
+
+        .game-intro .feature i {
+            font-size: 1.2rem;
+        }
+
+        .game-preview {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-preview canvas {
+            width: 100%;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        /* 特色功能 */
+        .features-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 100px 0;
+        }
+
+        .features-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 截图轮播 */
+        .screenshots {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .screenshots h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .slick-slider {
+            margin: 0 -10px;
+        }
+
+        .slick-slide {
+            padding: 0 10px;
+        }
+
+        .screenshot-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            transform: scale(1.05);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 系统需求 */
+        .system-requirements {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 100px 0;
+            color: white;
+        }
+
+        .system-requirements h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .requirement-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .requirement-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .requirement-card ul {
+            list-style: none;
+        }
+
+        .requirement-card li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card li i {
+            color: #4CAF50;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        footer .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        footer .footer-section p,
+        footer .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        footer .footer-section a:hover {
+            color: #667eea;
+        }
+
+        footer .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        footer .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        footer .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .game-intro .container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .features-grid,
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 加载动画 */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                    <i class="fas fa-plane"></i>
+                    飞行射击游戏
+                </div>
+            <ul>
+                <li><a href="#home">首页</a></li>
+                <li><a href="#intro">游戏介绍</a></li>
+                <li><a href="#features">特色功能</a></li>
+                <li><a href="#screenshots">游戏截图</a></li>
+                <li><a href="#requirements">系统需求</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>飞行射击游戏</h1>
+            <p>一款经典的飞行射击游戏，带你重温童年的乐趣</p>
+            <div class="hero-buttons">
+                <a href="#intro" class="btn btn-primary">
+                    <i class="fas fa-play"></i>
+                    开始游戏
+                </a>
+                <a href="#screenshots" class="btn btn-secondary">
+                    <i class="fas fa-images"></i>
+                    查看截图
+                </a>
+    <title>蜜蜂大战飞机 - 游戏展示页</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>蜜蜂大战飞机</span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home" class="nav-link active">首页</a></li>
+                    <li><a href="#about" class="nav-link">游戏介绍</a></li>
+                    <li><a href="#features" class="nav-link">特色功能</a></li>
+                    <li><a href="#preview" class="nav-link">游戏预览</a></li>
+                    <li><a href="#requirements" class="nav-link">系统需求</a></li>
+                    <li><a href="#download" class="nav-link">下载</a></li>
+                </ul>
+            </nav>
+    <title>飞行射击游戏 - FlyGame01</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-rocket"></i>
+                <span>FlyGame01</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">游戏介绍</a></li>
+                <li><a href="#features">特色功能</a></li>
+                <li><a href="#screenshots">游戏截图</a></li>
+                <li><a href="#requirements">系统需求</a></li>
+                <li><a href="#play">立即体验</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主页横幅 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">蜜蜂大战飞机</h1>
+                <p class="hero-subtitle">刺激的飞机射击游戏，挑战你的反应和策略</p>
+                <div class="hero-buttons">
+                    <a href="#preview" class="btn btn-primary">在线试玩</a>
+                    <a href="#download" class="btn btn-secondary">下载游戏</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="game-preview-container">
+                    <canvas id="heroCanvas" width="460" height="720"></canvas>
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+    </nav>
+
+    <!-- 首页横幅 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">飞行射击游戏</span>
+                    <br>
+                    FlyGame01
+                </h1>
+                <p class="hero-subtitle">体验刺激的空中战斗，挑战你的反应速度和策略思维</p>
+                <div class="hero-buttons">
+                    <a href="#play" class="btn btn-primary">立即体验</a>
+                    <a href="#about" class="btn btn-secondary">了解更多</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="game-preview">
+                    <div class="game-screen">
+                        <div class="game-placeholder">
+                            <i class="fas fa-gamepad"></i>
+                            <p>游戏预览</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏介绍 -->
+    <section class="game-intro" id="intro">
+        <div class="container">
+            <div>
+                <h2>游戏介绍</h2>
+                <p>《鑿婅姳渚犲ぇ鎴樻鑺辨€?》是一款经典的飞行射击游戏，玩家将驾驶自己的战斗机，在广阔的天空中与敌人展开激烈的战斗。</p>
+                <p>游戏采用了精美的画面和流畅的操作，让玩家能够体验到真实的空中战斗快感。同时，游戏还提供了多种不同的关卡和敌人，让玩家能够不断挑战自己的极限。</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-gamepad"></i>
+                        <span>简单易上手的操作</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bullseye"></i>
+                        <span>精准的射击系统</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-skull-crossbones"></i>
+                        <span>多样化的敌人类型</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-trophy"></i>
+                        <span>丰富的关卡挑战</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-preview">
+                <h3 style="margin-bottom: 1rem; color: #333;">游戏预览</h3>
+                <canvas id="gameCanvas" width="460" height="720"></canvas>
+                <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i>
+                    使用方向键控制飞机移动，空格键发射子弹
+                </p>
+            </div>
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">游戏介绍</h2>
+                <p class="section-subtitle">了解蜜蜂大战飞机的精彩世界</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>《蜜蜂大战飞机》是一款使用Python和Pygame开发的2D垂直滚动射击游戏。在游戏中，你将控制一架勇敢的蜜蜂飞机，对抗从天而降的敌机群。</p>
+                    <p>游戏采用面向对象设计，拥有流畅的动画效果和多种武器系统。玩家可以通过不同的按键切换武器，体验不同的战斗风格。游戏包含完整的计分系统和游戏状态管理，提供沉浸式的游戏体验。</p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-code"></i>
+                            <span>Python + Pygame开发</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-gamepad"></i>
+                            <span>流畅的游戏体验</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>挑战性关卡设计</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://picsum.photos/seed/beegame/600/400.jpg" alt="游戏截图">
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>游戏介绍</h2>
+                <p>FlyGame01是一款基于Python Pygame开发的经典飞行射击游戏，带你回到童年的游戏时光</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>游戏背景</h3>
+                    <p>在未来的宇宙空间中，地球面临着外星入侵者的威胁。作为一名勇敢的飞行员，你需要驾驶你的战斗机，消灭所有敌人，保卫地球的安全。</p>
+                    <h3>游戏目标</h3>
+                    <p>控制你的战斗机，躲避敌人的攻击，同时发射子弹消灭敌人。随着游戏的进行，敌人的数量和速度会逐渐增加，挑战你的反应速度和策略思维。</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-bolt"></i>
+                        <h4>流畅操作</h4>
+                        <p>简单直观的控制方式，让你轻松上手</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-explosion"></i>
+                        <h4>刺激战斗</h4>
+                        <p>丰富的敌人类型和攻击方式，带来刺激的战斗体验</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-trophy"></i>
+                        <h4>挑战关卡</h4>
+                        <p>随着游戏进行，敌人会越来越强大，挑战你的极限</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色功能 -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2>特色功能</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>高速飞行体验</h3>
+                    <p>游戏采用了流畅的动画效果和高速的飞行机制，让玩家能够体验到真实的空中飞行快感。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3>精准射击系统</h3>
+                    <p>游戏提供了精准的射击系统，玩家可以通过空格键发射子弹，击中敌人获得分数。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>多样化防御机制</h3>
+                    <p>游戏提供了多种不同的防御机制，玩家可以通过收集道具来增强自己的防御能力。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>炫酷爆炸效果</h3>
+                    <p>游戏采用了炫酷的爆炸效果，当玩家击中敌人时，会产生华丽的爆炸动画，增强游戏的视觉体验。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>分数排行榜</h3>
+                    <p>游戏提供了分数排行榜功能，玩家可以将自己的分数上传到排行榜，与其他玩家进行比较。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>动感背景音乐</h3>
+                    <p>游戏采用了动感的背景音乐，让玩家在游戏过程中能够感受到强烈的节奏感和代入感。</p>
+    <section id="features" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">特色功能</h2>
+                <p class="section-subtitle">探索游戏的核心玩法和特色</p>
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>特色功能</h2>
+                <p>FlyGame01拥有丰富的游戏功能，为你带来极致的游戏体验</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3 class="feature-title">多种武器系统</h3>
+                    <p class="feature-description">游戏提供多种武器选择，包括基础子弹、中级武器和特殊技能，每种武器都有独特的攻击方式和效果。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="feature-title">计分系统</h3>
+                    <p class="feature-description">完整的计分系统记录你的游戏表现，挑战更高的分数，成为游戏高手。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">流畅动画</h3>
+                    <p class="feature-description">精心设计的爆炸动画和游戏特效，提供视觉上的享受和沉浸式体验。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h3 class="feature-title">简单操作</h3>
+                    <p class="feature-description">直观的键盘控制，左右移动躲避敌机，按键切换武器，简单易上手。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <h3 class="feature-title">游戏状态管理</h3>
+                    <p class="feature-description">完整的游戏状态管理，包括开始界面、游戏进行、游戏结束等，提供流畅的游戏流程。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3 class="feature-title">性能优化</h3>
+                    <p class="feature-description">优化的游戏性能，确保流畅运行，即使在较低的配置设备上也能享受游戏。</p>
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>多种飞机选择</h3>
+                    <p>提供多种不同性能的战斗机供你选择，每种飞机都有独特的特点和武器系统</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>多种武器系统</h3>
+                    <p>从普通子弹到激光武器，多种武器系统供你使用，应对不同的敌人和战斗场景</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>道具系统</h3>
+                    <p>游戏中会随机掉落各种道具，包括生命恢复、武器升级、护盾等，帮助你更好地完成任务</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>成就系统</h3>
+                    <p>完成各种挑战和任务，获得成就和奖励，展示你的游戏实力</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-ranking-star"></i>
+                    </div>
+                    <h3>排行榜</h3>
+                    <p>与全球玩家一较高下，看看谁是真正的飞行射击大师</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>动感音效</h3>
+                    <p>震撼的音效和背景音乐，为你带来沉浸式的游戏体验</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 截图轮播 -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <h2>游戏截图</h2>
+            <div class="screenshot-slider">
+                <div class="screenshot-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='720'%3E%3Crect fill='%23667eea' width='460' height='720'/%3E%3Ctext fill='%23ffffff' font-family='Arial' font-size='24' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3E游戏截图 1%3C/text%3E%3C/svg%3E" alt="游戏截图 1">
+                </div>
+                <div class="screenshot-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='720'%3E%3Crect fill='%23764ba2' width='460' height='720'/%3E%3Ctext fill='%23ffffff' font-family='Arial' font-size='24' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3E游戏截图 2%3C/text%3E%3C/svg%3E" alt="游戏截图 2">
+                </div>
+                <div class="screenshot-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='720'%3E%3Crect fill='%23f093fb' width='460' height='720'/%3E%3Ctext fill='%23ffffff' font-family='Arial' font-size='24' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3E游戏截图 3%3C/text%3E%3C/svg%3E" alt="游戏截图 3">
+                </div>
+                <div class="screenshot-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='720'%3E%3Crect fill='%234facfe' width='460' height='720'/%3E%3Ctext fill='%23ffffff' font-family='Arial' font-size='24' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3E游戏截图 4%3C/text%3E%3C/svg%3E" alt="游戏截图 4">
+                </div>
+    <!-- 游戏预览 -->
+    <section id="preview" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">游戏预览</h2>
+                <p class="section-subtitle">体验游戏的核心玩法</p>
+            </div>
+            <div class="preview-container">
+                <div class="preview-game">
+                    <div class="game-screen">
+                        <canvas id="gameCanvas" width="460" height="720"></canvas>
+                        <div class="game-controls">
+                            <div class="control-info">
+                                <p><strong>操作说明：</strong></p>
+                                <p>← → : 左右移动</p>
+                                <p>Q : 基础子弹</p>
+                                <p>W : 中级武器</p>
+                                <p>E : 高级武器</p>
+                                <p>R : 特殊技能</p>
+                            </div>
+                            <div class="control-buttons">
+                                <button id="startBtn" class="btn btn-primary">开始游戏</button>
+                                <button id="pauseBtn" class="btn btn-secondary">暂停</button>
+                                <button id="resetBtn" class="btn btn-secondary">重置</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-screenshots">
+                    <h3>游戏截图</h3>
+                    <div class="screenshot-carousel">
+                        <div class="screenshot-item active">
+                            <img src="https://picsum.photos/seed/beegame1/460/720.jpg" alt="游戏截图1">
+                        </div>
+                        <div class="screenshot-item">
+                            <img src="https://picsum.photos/seed/beegame2/460/720.jpg" alt="游戏截图2">
+                        </div>
+                        <div class="screenshot-item">
+                            <img src="https://picsum.photos/seed/beegame3/460/720.jpg" alt="游戏截图3">
+                        </div>
+                        <div class="screenshot-item">
+                            <img src="https://picsum.photos/seed/beegame4/460/720.jpg" alt="游戏截图4">
+                        </div>
+                        <div class="screenshot-nav">
+                            <button class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button class="nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="screenshot-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+    <!-- 游戏截图 -->
+    <section id="screenshots" class="screenshots">
+        <div class="container">
+            <div class="section-header">
+                <h2>游戏截图</h2>
+                <p>欣赏FlyGame01的精美游戏画面</p>
+            </div>
+            <div class="screenshot-carousel">
+                <div class="carousel-container">
+                    <div class="carousel-slide">
+                        <img src="https://via.placeholder.com/800x450/333/fff?text=Game+Screenshot+1" alt="游戏截图1">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://via.placeholder.com/800x450/333/fff?text=Game+Screenshot+2" alt="游戏截图2">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://via.placeholder.com/800x450/333/fff?text=Game+Screenshot+3" alt="游戏截图3">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://via.placeholder.com/800x450/333/fff?text=Game+Screenshot+4" alt="游戏截图4">
+                    </div>
+                </div>
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 系统需求 -->
+    <section class="system-requirements" id="requirements">
+        <div class="container">
+            <h2>系统需求</h2>
+            <div class="requirements-grid">
+                <div class="requirement-card">
+                    <h3>最低配置</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 操作系统: Windows 7/8/10</li>
+                        <li><i class="fas fa-check-circle"></i> 处理器: Intel Core 2 Duo 2.4GHz</li>
+                        <li><i class="fas fa-check-circle"></i> 内存: 2GB RAM</li>
+                        <li><i class="fas fa-check-circle"></i> 显卡: NVIDIA GeForce 8600 GT</li>
+                        <li><i class="fas fa-check-circle"></i> 存储空间: 500MB 可用空间</li>
+                        <li><i class="fas fa-check-circle"></i> 声卡: DirectX 9.0c 兼容声卡</li>
+                    </ul>
+                </div>
+                
+                <div class="requirement-card">
+                    <h3>推荐配置</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 操作系统: Windows 10/11</li>
+                        <li><i class="fas fa-check-circle"></i> 处理器: Intel Core i5 3.0GHz</li>
+                        <li><i class="fas fa-check-circle"></i> 内存: 4GB RAM</li>
+                        <li><i class="fas fa-check-circle"></i> 显卡: NVIDIA GeForce GTX 660</li>
+                        <li><i class="fas fa-check-circle"></i> 存储空间: 1GB 可用空间</li>
+                        <li><i class="fas fa-check-circle"></i> 声卡: DirectX 11 兼容声卡</li>
+    <section id="requirements" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">系统需求</h2>
+                <p class="section-subtitle">确保你的设备满足游戏运行要求</p>
+            </div>
+            <div class="requirements-content">
+                <div class="requirements-card">
+                    <h3>最低配置</h3>
+                    <ul>
+                        <li><strong>操作系统：</strong>Windows 7/8/10</li>
+                        <li><strong>处理器：</strong>Intel Core i3 或同等性能</li>
+                        <li><strong>内存：</strong>2GB RAM</li>
+                        <li><strong>显卡：</strong>集成显卡</li>
+                        <li><strong>存储空间：</strong>100MB 可用空间</li>
+                        <li><strong>Python版本：</strong>3.6或更高版本</li>
+    <section id="requirements" class="requirements">
+        <div class="container">
+            <div class="section-header">
+                <h2>系统需求</h2>
+                <p>确保你的电脑满足以下系统要求，以获得最佳游戏体验</p>
+            </div>
+            <div class="requirements-grid">
+                <div class="requirements-card">
+                    <h3>最低配置</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 操作系统：Windows 7/8/10</li>
+                        <li><i class="fas fa-check"></i> 处理器：Intel Core 2 Duo 或 AMD Athlon 64 X2</li>
+                        <li><i class="fas fa-check"></i> 内存：2 GB RAM</li>
+                        <li><i class="fas fa-check"></i> 显卡：集成显卡</li>
+                        <li><i class="fas fa-check"></i> 存储空间：500 MB 可用空间</li>
+                        <li><i class="fas fa-check"></i> Python 3.6+</li>
+                        <li><i class="fas fa-check"></i> Pygame 1.9.6+</li>
+                    </ul>
+                </div>
+                <div class="requirements-card">
+                    <h3>推荐配置</h3>
+                    <ul>
+                        <li><strong>操作系统：</strong>Windows 10</li>
+                        <li><strong>处理器：</strong>Intel Core i5 或更高</li>
+                        <li><strong>内存：</strong>4GB RAM</li>
+                        <li><strong>显卡：</strong>独立显卡</li>
+                        <li><strong>存储空间：</strong>200MB 可用空间</li>
+                        <li><strong>Python版本：</strong>3.8或更高版本</li>
+                        <li><i class="fas fa-check"></i> 操作系统：Windows 10/11</li>
+                        <li><i class="fas fa-check"></i> 处理器：Intel Core i5 或 AMD Ryzen 5</li>
+                        <li><i class="fas fa-check"></i> 内存：4 GB RAM</li>
+                        <li><i class="fas fa-check"></i> 显卡：独立显卡（NVIDIA GeForce GTX 1050 或 AMD Radeon RX 560）</li>
+                        <li><i class="fas fa-check"></i> 存储空间：1 GB 可用空间</li>
+                        <li><i class="fas fa-check"></i> Python 3.8+</li>
+                        <li><i class="fas fa-check"></i> Pygame 2.0+</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-section">
+                <h3>关于游戏</h3>
+                <p>《鑿婅姳渚犲ぇ鎴樻鑺辨€?》是一款经典的飞行射击游戏，由专业的游戏开发团队精心打造。</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <a href="#home">首页</a>
+                <a href="#intro">游戏介绍</a>
+                <a href="#features">特色功能</a>
+                <a href="#screenshots">游戏截图</a>
+                <a href="#requirements">系统需求</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>联系方式</h3>
+                <p><i class="fas fa-envelope"></i> support@flygame.com</p>
+                <p><i class="fas fa-phone"></i> +86 123 4567 8910</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 鑿婅姳渚犲ぇ鎴樻鑺辨€? 游戏开发团队. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script>
+        // 加载动画
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 500);
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 截图轮播
+        $(document).ready(function() {
+            $('.screenshot-slider').slick({
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 3000,
+                arrows: true,
+                dots: true,
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1
+                        }
+                    },
+                    {
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 2
+                        }
+                    }
+                ]
+            });
+        });
+
+        // 游戏预览
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // 游戏对象
+        let player = {
+            x: canvas.width / 2 - 24,
+            y: canvas.height - 100,
+            width: 48,
+            height: 48,
+            speed: 5,
+            color: '#4CAF50'
+        };
+
+        let bullets = [];
+        let enemies = [];
+        let keys = {};
+
+        // 键盘事件
+        document.addEventListener('keydown', function(e) {
+            keys[e.key] = true;
+            
+            // 空格键发射子弹
+            if (e.key === ' ') {
+                e.preventDefault();
+                bullets.push({
+                    x: player.x + player.width / 2 - 2,
+                    y: player.y,
+                    width: 4,
+                    height: 10,
+                    speed: 8,
+                    color: '#FFD700'
+                });
+            }
+        });
+
+        document.addEventListener('keyup', function(e) {
+            keys[e.key] = false;
+        });
+
+        // 生成敌人
+        function spawnEnemy() {
+            enemies.push({
+                x: Math.random() * (canvas.width - 48),
+                y: -48,
+                width: 48,
+                height: 48,
+                speed: 2,
+                color: '#F44336'
+            });
+        }
+
+        // 游戏循环
+        function gameLoop() {
+            // 清空画布
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 绘制背景星星
+            ctx.fillStyle = '#FFF';
+            for (let i = 0; i < 50; i++) {
+                let x = (i * 137.5) % canvas.width;
+                let y = (i * 197.3) % canvas.height;
+                ctx.fillRect(x, y, 2, 2);
+            }
+
+            // 移动玩家
+            if (keys['ArrowLeft'] && player.x > 0) {
+                player.x -= player.speed;
+            }
+            if (keys['ArrowRight'] && player.x < canvas.width - player.width) {
+                player.x += player.speed;
+            }
+            if (keys['ArrowUp'] && player.y > 0) {
+                player.y -= player.speed;
+            }
+            if (keys['ArrowDown'] && player.y < canvas.height - player.height) {
+                player.y += player.speed;
+            }
+
+            // 绘制玩家
+            ctx.fillStyle = player.color;
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            
+            // 绘制玩家飞机形状
+            ctx.fillStyle = '#2E7D32';
+            ctx.beginPath();
+            ctx.moveTo(player.x + player.width / 2, player.y);
+            ctx.lineTo(player.x, player.y + player.height);
+            ctx.lineTo(player.x + player.width, player.y + player.height);
+            ctx.closePath();
+            ctx.fill();
+
+            // 更新和绘制子弹
+            bullets.forEach((bullet, index) => {
+                bullet.y -= bullet.speed;
+                
+                // 移除超出画布的子弹
+                if (bullet.y < 0) {
+                    bullets.splice(index, 1);
+                }
+                
+                // 绘制子弹
+                ctx.fillStyle = bullet.color;
+                ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
+            });
+
+            // 生成敌人
+            if (Math.random() < 0.02) {
+                spawnEnemy();
+            }
+
+            // 更新和绘制敌人
+            enemies.forEach((enemy, index) => {
+                enemy.y += enemy.speed;
+                
+                // 移除超出画布的敌人
+                if (enemy.y > canvas.height) {
+                    enemies.splice(index, 1);
+                }
+                
+                // 绘制敌人
+                ctx.fillStyle = enemy.color;
+                ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+                
+                // 绘制敌人飞机形状
+                ctx.fillStyle = '#C62828';
+                ctx.beginPath();
+                ctx.moveTo(enemy.x + enemy.width / 2, enemy.y + enemy.height);
+                ctx.lineTo(enemy.x, enemy.y);
+                ctx.lineTo(enemy.x + enemy.width, enemy.y);
+                ctx.closePath();
+                ctx.fill();
+            });
+
+            // 碰撞检测
+            bullets.forEach((bullet, bulletIndex) => {
+                enemies.forEach((enemy, enemyIndex) => {
+                    if (bullet.x < enemy.x + enemy.width &&
+                        bullet.x + bullet.width > enemy.x &&
+                        bullet.y < enemy.y + enemy.height &&
+                        bullet.y + bullet.height > enemy.y) {
+                        
+                        // 移除碰撞的子弹和敌人
+                        bullets.splice(bulletIndex, 1);
+                        enemies.splice(enemyIndex, 1);
+                    }
+                });
+            });
+
+            // 继续游戏循环
+            requestAnimationFrame(gameLoop);
+        }
+
+        // 开始游戏循环
+        gameLoop();
+    </script>
+</body>
+</html>
+    <!-- 下载区域 -->
+    <section id="download" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">下载游戏</h2>
+                <p class="section-subtitle">获取最新版本的游戏</p>
+            </div>
+            <div class="download-content">
+                <div class="download-options">
+                    <div class="download-card">
+                        <div class="download-icon">
+                            <i class="fas fa-windows"></i>
+                        </div>
+                        <h3>Windows 版本</h3>
+                        <p>适用于 Windows 7/8/10/11</p>
+                        <div class="download-info">
+                            <p>版本: 1.0.0</p>
+                            <p>大小: 15MB</p>
+                            <p>更新日期: 2023-12-01</p>
+                        </div>
+                        <button class="btn btn-primary download-btn">
+                            <i class="fas fa-download"></i> 下载
+                        </button>
+                    </div>
+                    <div class="download-card">
+                        <div class="download-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>源代码</h3>
+                        <p>获取完整源代码，自行编译运行</p>
+                        <div class="download-info">
+                            <p>版本: 1.0.0</p>
+                            <p>大小: 5MB</p>
+                            <p>更新日期: 2023-12-01</p>
+                        </div>
+                        <button class="btn btn-secondary download-btn">
+                            <i class="fab fa-github"></i> 查看源代码
+                        </button>
+    <!-- 游戏体验 -->
+    <section id="play" class="play">
+        <div class="container">
+            <div class="section-header">
+                <h2>立即体验</h2>
+                <p>现在就开始你的飞行射击冒险之旅</p>
+            </div>
+            <div class="play-content">
+                <div class="game-container">
+                    <div class="game-wrapper">
+                        <div class="game-frame">
+                            <div class="game-controls">
+                                <h3>游戏控制说明</h3>
+                                <ul>
+                                    <li><i class="fas fa-arrow-up"></i> 上箭头：向上移动</li>
+                                    <li><i class="fas fa-arrow-down"></i> 下箭头：向下移动</li>
+                                    <li><i class="fas fa-arrow-left"></i> 左箭头：向左移动</li>
+                                    <li><i class="fas fa-arrow-right"></i> 右箭头：向右移动</li>
+                                    <li><i class="fas fa-space"></i> 空格键：发射子弹</li>
+                                    <li><i class="fas fa-escape"></i> ESC键：退出游戏</li>
+                                </ul>
+                            </div>
+                            <div class="game-embed">
+                                <div class="game-placeholder-large">
+                                    <i class="fas fa-gamepad"></i>
+                                    <p>游戏体验区域</p>
+                                    <p class="game-note">由于这是一个Python Pygame游戏，你需要下载并运行游戏文件才能体验完整游戏</p>
+                                    <a href="#" class="btn btn-primary">下载游戏</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-section">
+                    <h3>下载游戏</h3>
+                    <p>点击下方按钮下载完整游戏文件</p>
+                    <div class="download-buttons">
+                        <a href="#" class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            下载Windows版本
+                        </a>
+                        <a href="#" class="btn btn-secondary">
+                            <i class="fab fa-github"></i>
+                            查看源代码
+                        </a>
+                    </div>
+                    <div class="download-info">
+                        <h4>安装说明</h4>
+                        <ol>
+                            <li>下载游戏压缩包</li>
+                            <li>解压到任意文件夹</li>
+                            <li>双击运行gameDemo1.exe文件</li>
+                            <li>开始游戏</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>蜜蜂大战飞机</span>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="#about">游戏介绍</a></li>
+                        <li><a href="#features">特色功能</a></li>
+                        <li><a href="#requirements">系统需求</a></li>
+                        <li><a href="#download">下载</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 蜜蜂大战飞机. 保留所有权利.</p>
+                <div class="footer-section">
+                    <h3>FlyGame01</h3>
+                    <p>一款基于Python Pygame开发的经典飞行射击游戏</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#about">游戏介绍</a></li>
+                        <li><a href="#features">特色功能</a></li>
+                        <li><a href="#screenshots">游戏截图</a></li>
+                        <li><a href="#requirements">系统需求</a></li>
+                        <li><a href="#play">立即体验</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contact@flygame01.com</li>
+                        <li><i class="fas fa-phone"></i> +86 123 4567 8900</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 中国·北京</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FlyGame01. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/optimization.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+    <script src="script.js"></script>
+</body>
+</html>
